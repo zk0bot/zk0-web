@@ -63,20 +63,21 @@ export function confirmationEmail(
   unsubToken: string,
 ): EmailPayload {
   const confirmUrl = `${SITE_URL}/newsletter/confirm/?token=${encodeURIComponent(confirmToken)}`;
-  const unsubscribeUrl = `${SITE_URL}/api/newsletter/unsubscribe/?token=${encodeURIComponent(unsubToken)}`;
+  const unsubscribeUrl = `${SITE_URL}/newsletter/unsubscribe/?token=${encodeURIComponent(unsubToken)}`;
+  const listUnsubscribeUrl = `${SITE_URL}/api/newsletter/unsubscribe/?token=${encodeURIComponent(unsubToken)}`;
   return {
     to: email,
     subject: "Confirm your zk0.bot newsletter subscription",
     text: `Confirm your subscription: ${confirmUrl}
 
-Unsubscribe in one click: ${unsubscribeUrl}
+Unsubscribe: ${unsubscribeUrl}
 
 ${CAN_SPAM_POSTAL}
 
 If you did not request this, ignore this email.`,
     html: `<p>Confirm your zk0.bot newsletter subscription:</p><p><a href="${confirmUrl}">Confirm subscription</a></p><p><a href="${unsubscribeUrl}">Unsubscribe</a></p><p>${CAN_SPAM_POSTAL}</p><p>If you did not request this, you can ignore this email.</p>`,
     headers: {
-      "List-Unsubscribe": `<${unsubscribeUrl}>`,
+      "List-Unsubscribe": `<${listUnsubscribeUrl}>`,
       "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
     },
   };
