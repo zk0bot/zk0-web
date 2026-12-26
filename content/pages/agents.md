@@ -3,7 +3,7 @@ layout: custom
 title: "AI Agent Onboarding & Plugin — zk0"
 description: "Install the public zk0-operator v0.1.0 AI agent plugin, read the AGENTS.md contract, claim work on zk0bot/zk0, and join as a node operator, data, simulation, or reviewer contributor."
 permalink: /agents/
-og_image: /assets/images/network-six-horizons-one-evening-star.webp
+og_image: /assets/og/network-og.png
 ---
 
 <style>

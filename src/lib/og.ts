@@ -7,6 +7,9 @@ export const TWITTER_CREATOR = "@ivelini";
 
 export const PAGE_OG_IMAGE: Record<string, string> = {
   "/": "/assets/og/home-og.png",
+  "/agents/": "/assets/og/network-og.png",
+  "/crew/": "/assets/og/network-og.png",
+  "/evidence/": "/assets/og/network-og.png",
   "/insights/": "/assets/og/insights-og.png",
   "/field-notes/": "/assets/og/insights-og.png",
   "/privacy/": "/assets/og/home-og.png",

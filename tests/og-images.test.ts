@@ -40,14 +40,35 @@ function imageSize(filePath: string): { width: number; height: number } {
   throw new Error(`unsupported image ${filePath}`);
 }
 
+function ogImagesFromMarkdown(): string[] {
+  const root = path.join(process.cwd(), "content");
+  const files: string[] = [];
+  function walk(dir: string) {
+    for (const name of fs.readdirSync(dir)) {
+      const abs = path.join(dir, name);
+      if (fs.statSync(abs).isDirectory()) walk(abs);
+      else if (name.endsWith(".md")) files.push(abs);
+    }
+  }
+  walk(root);
+  const images: string[] = [];
+  for (const file of files) {
+    const raw = fs.readFileSync(file, "utf8");
+    const match = raw.match(/^og_image:\s*(.+)$/m);
+    if (match) images.push(match[1]!.trim().replace(/^["']|["']$/g, ""));
+  }
+  return images;
+}
+
 describe("OG images", () => {
-  it("uses exact 1200x630 files for home, insights, and all articles", () => {
+  it("uses exact 1200x630 files for every declared og_image", () => {
     const paths = [
-      PAGE_OG_IMAGE["/"],
-      PAGE_OG_IMAGE["/insights/"],
+      ...Object.values(PAGE_OG_IMAGE),
       ...ARTICLES.map((article) => article.ogImage),
+      ...ogImagesFromMarkdown(),
     ];
     const unique = [...new Set(paths)];
+    expect(unique.length).toBeGreaterThan(0);
     for (const rel of unique) {
       const abs = path.join(process.cwd(), "public", rel.replace(/^\//, ""));
       expect(fs.existsSync(abs), rel).toBe(true);

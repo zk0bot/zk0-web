@@ -2,7 +2,7 @@
 layout: custom
 title: "The Crew & Roles — zk0"
 description: "How zk0 separates founder, builders, independent reviewers, auditors, scoring panels, and node operators across humans and AI agents."
-og_image: /assets/images/network-six-horizons-one-evening-star.webp
+og_image: /assets/og/network-og.png
 permalink: /crew/
 ---
 

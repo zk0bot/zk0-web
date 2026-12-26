@@ -76,6 +76,35 @@ describe("email", () => {
       "List-Unsubscribe=One-Click",
     );
   });
+
+  it("confirmation html and text include confirm URL, unsubscribe URL, headers, and CAN-SPAM postal address", () => {
+    const mail = confirmationEmail("a@b.co", "conf-token", "unsub-token");
+    const confirmUrl =
+      "https://zk0.bot/newsletter/confirm/?token=conf-token";
+    const unsubscribeUrl =
+      "https://zk0.bot/newsletter/unsubscribe/?token=unsub-token";
+    const listUnsubscribeUrl =
+      "https://zk0.bot/api/newsletter/unsubscribe/?token=unsub-token";
+    const postal =
+      "CocoonHive LLC dba zk0 · 2235 E 6th St, Suite 101, Austin, TX 78702";
+    expect(mail.html).toContain(confirmUrl);
+    expect(mail.text).toContain(confirmUrl);
+    expect(mail.html).toContain("/newsletter/unsubscribe/?token=");
+    expect(mail.text).toContain("/newsletter/unsubscribe/?token=");
+    expect(mail.html).toContain(unsubscribeUrl);
+    expect(mail.text).toContain(unsubscribeUrl);
+    expect(mail.html).not.toContain("/api/newsletter/unsubscribe/");
+    expect(mail.text).not.toContain("/api/newsletter/unsubscribe/");
+    expect(mail.html).toContain(postal);
+    expect(mail.text).toContain(postal);
+    expect(mail.headers!["List-Unsubscribe"]).toContain(
+      "/api/newsletter/unsubscribe/?token=",
+    );
+    expect(mail.headers!["List-Unsubscribe"]).toBe(`<${listUnsubscribeUrl}>`);
+    expect(mail.headers!["List-Unsubscribe-Post"]).toBe(
+      "List-Unsubscribe=One-Click",
+    );
+  });
 });
 
 describe("crypto", () => {

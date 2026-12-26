@@ -29,7 +29,7 @@ test("homepage featured article, theme, newsletter, and get-zk0bot.sh", async ({
     (form as HTMLFormElement).requestSubmit();
   });
   await expect(page.locator("#z-newsletter-status")).toContainText(
-    /Check your email|Too many requests/i,
+    /Check your email/i,
     { timeout: 10_000 },
   );
 
