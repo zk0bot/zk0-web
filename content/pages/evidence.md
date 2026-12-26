@@ -2,7 +2,7 @@
 layout: custom
 title: "Public Results & Progress — zk0"
 description: "Tested shared-training software (15 signed test steps), 18 open robot models, 27 task datasets, and 3D simulation scenes on Hugging Face, all public and ready to download."
-og_image: /assets/images/network-six-horizons-one-evening-star.webp
+og_image: /assets/og/network-og.png
 permalink: /evidence/
 ---
 

@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
 import {
   FEATURED_VIDEO,
   featuredVideoEmbedUrl,
@@ -138,6 +144,9 @@ export function HomeScripts() {
               "ok",
             );
             if (emailEl) emailEl.value = "";
+            window.gtag?.("event", "newsletter_subscribe", {
+              method: "website_form",
+            });
           } else {
             setStatus("Could not subscribe right now. Try again later.", "error");
           }
