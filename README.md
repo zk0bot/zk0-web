@@ -2,7 +2,7 @@
 
 Public site for [zk0.bot](https://zk0.bot): Next.js App Router, stock Postgres 16+ (`pg` + `dbmate`), and Resend on `send.zk0.bot`.
 
-This repository is the web application only (app, SQL migrations, tests, and web assets). Training software lives in [zk0bot/zk0](https://github.com/zk0bot/zk0).
+This repository is the web application only (app, SQL migrations, tests, and web assets). Training software and 3T OODA tooling live in [zk0bot/zk0](https://github.com/zk0bot/zk0); active 3T OODA assets & live bench status live in [zk0bot/3t-ooda-assets](https://huggingface.co/datasets/zk0bot/3t-ooda-assets). Full cross-org guide: [docs/REPO_MAP.md](https://github.com/zk0bot/zk0/blob/main/docs/REPO_MAP.md).
 
 ## Setup
 
