@@ -100,7 +100,7 @@ jobs:
           dbmate --migrations-dir db/migrations up
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - run: npx playwright test
+      - run: npx playwright test --reporter=list
         env:
           EMAIL_MODE: mock
           DATABASE_URL: postgres://zk0:zk0@localhost:5432/zk0_web?sslmode=disable
